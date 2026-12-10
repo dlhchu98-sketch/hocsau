@@ -1,0 +1,187 @@
+1
+00:00:02,000 --> 00:00:11,000
+Mỗi ngày, mắt người tiếp nhận hàng triệu bức ảnh và hiểu ngay thế giới quanh mình chỉ trong tích tắc.
+
+2
+00:00:11,500 --> 00:00:20,000
+Nhưng với máy tính, một bức ảnh rực rỡ chỉ là một bảng khổng lồ gồm hàng chục nghìn con số vô tri.
+
+3
+00:00:22,000 --> 00:00:31,000
+MINH: Con người có thể nhận ra cảnh vật chỉ trong vài giây. Liệu máy tính có thể học được khả năng đó không?
+
+4
+00:00:32,000 --> 00:00:39,000
+NEO: Chúng ta sẽ tự xây dựng một mạng CNN để tìm câu trả lời.
+
+5
+00:00:40,000 --> 00:00:54,000
+CNN – HÀNH TRÌNH DẠY MÁY TÍNH BIẾT NHÌN | Đại học Thăng Long – Học phần Học sâu.
+
+6
+00:00:56,000 --> 00:01:08,000
+Phân loại ảnh là bài toán nền tảng của Thị giác Máy tính. Mạng nơ-ron tích chập CNN tự học đặc trưng không gian trực tiếp từ điểm ảnh.
+
+7
+00:01:09,000 --> 00:01:21,000
+GS. K: Em không chỉ cần phân loại được ảnh. Em phải tự thiết kế mạng và chứng minh hiệu quả bằng thực nghiệm.
+
+8
+00:01:22,000 --> 00:01:39,000
+MINH: Em sẽ tự xây dựng kiến trúc Custom CNN từ đầu bằng TensorFlow và Keras, không phụ thuộc mô hình tiền huấn luyện, và thiết kế thí nghiệm đối chứng rõ ràng ạ.
+
+9
+00:01:40,000 --> 00:01:54,000
+NEO: Nhiệm vụ đã khóa! Mục tiêu: sáu lớp cảnh vật tự nhiên – 100 phần trăm huấn luyện từ đầu.
+
+10
+00:01:56,000 --> 00:02:11,000
+Bộ dữ liệu Intel Image Classification trên Kaggle gồm sáu lớp: Buildings, Forest, Glacier, Mountain, Sea và Street.
+
+11
+00:02:12,000 --> 00:02:27,000
+Cấu trúc thư mục gốc gồm seg_train, seg_test và tập ảnh không nhãn seg_pred.
+
+12
+00:02:28,000 --> 00:02:44,000
+NEO: Hàm scan() đọc seg_train và seg_test. Ta chia phân tầng 80/20 từ seg_train với SEED bằng 42, giữ seg_test hoàn toàn độc lập.
+
+13
+00:02:45,000 --> 00:02:59,000
+MINH: Câu lệnh assert kiểm tra giao rỗng tuyệt đối giữa ba tập để ngăn rò rỉ dữ liệu. Số lượng ảnh cụ thể sẽ được xác nhận khi chạy notebook.
+
+14
+00:03:01,000 --> 00:03:17,000
+Pipeline tf.data.Dataset giải mã ảnh ba kênh RGB, resize về 150 nhân 150, xác nhận hình dạng tensor bằng ensure_shape và chia batch size 32.
+
+15
+00:03:18,000 --> 00:03:33,000
+Tập huấn luyện được xáo trộn với SEED bằng 42 và nạp song song bằng AUTOTUNE để tối ưu tốc độ truyền dữ liệu vào GPU.
+
+16
+00:03:34,000 --> 00:03:48,000
+NEO: Điểm quan trọng là lớp Augmentation và Rescaling(1/255) nằm ngay bên trong mô hình Keras.
+
+17
+00:03:49,000 --> 00:04:04,000
+MINH: Nhờ vậy khi lưu tệp mô hình để suy luận ảnh mới, bước chuẩn hóa từ 0–255 về 0–1 luôn đồng bộ tuyệt đối.
+
+18
+00:04:06,000 --> 00:04:20,000
+Để hạn chế overfitting khi huấn luyện trên dữ liệu hữu hạn, ta áp dụng Data Augmentation động ngay trên từng batch huấn luyện.
+
+19
+00:04:21,000 --> 00:04:38,000
+NEO: Ba phép biến đổi chính xác trong code: RandomFlip ngang, RandomRotation 0.08 khoảng 28.8 độ và RandomZoom 0.10.
+
+20
+00:04:39,000 --> 00:04:53,000
+MINH: Không lật dọc để bảo toàn ngữ cảnh tự nhiên của bầu trời và mặt đất, và Augmentation chỉ hoạt động khi training bằng True.
+
+21
+00:04:54,000 --> 00:05:04,000
+Ở giai đoạn Validation và Test, ảnh đi qua nguyên vẹn mà không bị biến đổi ngẫu nhiên.
+
+22
+00:05:06,000 --> 00:05:22,000
+Bên trong mạng CNN, mỗi bộ lọc Kernel 3 nhân 3 trượt trên ma trận ảnh với padding bằng same để trích xuất bản đồ đặc trưng cục bộ.
+
+23
+00:05:23,000 --> 00:05:40,000
+NEO: Hàm kích hoạt ReLU giữ lại các giá trị dương để tạo tính phi tuyến, còn MaxPooling 2 nhân 2 nén một nửa chiều cao và chiều rộng theo công thức floor H chia 2.
+
+24
+00:05:41,000 --> 00:05:57,000
+MINH: Nhờ học phân cấp, các khối đầu trích xuất cạnh và màu sắc, còn các khối sâu hơn nhận diện hình khối tòa nhà, tán rừng hay đỉnh núi băng.
+
+25
+00:05:58,000 --> 00:06:14,000
+Không gian tensor giảm đều từ 150 về 75, 37, 18 và 9 sau bốn tầng MaxPooling.
+
+26
+00:06:16,000 --> 00:06:33,000
+Đây là kiến trúc Custom CNN tự thiết kế hoàn toàn từ đầu – không dùng VGG, ResNet hay MobileNet làm mô hình chính.
+
+27
+00:06:34,000 --> 00:06:53,000
+MINH: Bốn khối Conv Block có số filter tăng dần 32, 64, 128 và 256. Mỗi khối gồm hai lượt Conv2D 3 nhân 3, BatchNormalization, ReLU, rồi MaxPooling2D và Dropout tăng dần từ 0.10 đến 0.25.
+
+28
+00:06:54,000 --> 00:07:14,000
+NEO: Tiếp theo là Global Average Pooling gom tensor 9 nhân 9 nhân 256 thành vector 256, đi qua Dense 256 ReLU, Dropout 0.4 và Dense 6 Softmax.
+
+29
+00:07:15,000 --> 00:07:34,000
+Tổng cộng mô hình có chính xác 1,242,470 tham số, gồm 1,240,550 tham số huấn luyện và 1,920 tham số không huấn luyện của BatchNorm.
+
+30
+00:07:36,000 --> 00:07:55,000
+NEO: Trong mỗi khối, Conv2D đặt use_bias bằng False vì lớp BatchNormalization ngay sau đó đã có tham số dịch chuyển beta, tránh dư thừa.
+
+31
+00:07:56,000 --> 00:08:16,000
+Global Average Pooling thay cho Flatten giúp giảm số tham số ở lớp Dense 256 từ hơn 5.3 triệu xuống chỉ còn 65,792 – giảm 80.7 lần.
+
+32
+00:08:17,000 --> 00:08:39,000
+MINH: Chúng ta phân biệt rõ: đây là lựa chọn thiết kế dựa trên nguyên lý chuẩn của Keras, không phải tuyên bố phát minh mới. Hiệu quả thực sự cần được thực nghiệm kiểm chứng.
+
+33
+00:08:41,000 --> 00:08:59,000
+Từ bản thiết kế đến mã nguồn thực tế trong 01_Custom_CNN.ipynb chỉ gói gọn trong hai hàm cốt lõi: conv_block và build bằng Keras Functional API.
+
+34
+00:09:00,000 --> 00:09:19,000
+MINH: Chỉ với một tham số use_aug, hàm build tạo ra cả hai phiên bản Baseline và Augmentation có kiến trúc giống hệt nhau để đối chứng công bằng.
+
+35
+00:09:20,000 --> 00:09:39,000
+NEO: Toàn bộ kiến trúc được kiểm tra trực tiếp bằng build(True).summary(), chứng minh sinh viên tự xây dựng mô hình từ đầu.
+
+36
+00:09:41,000 --> 00:09:59,000
+Trong quá trình huấn luyện, luồng truyền xuôi tính xác suất dự đoán 6 lớp và hàm mất mát Sparse Categorical Crossentropy cho nhãn nguyên.
+
+37
+00:10:00,000 --> 00:10:18,000
+Luồng lan truyền ngược cập nhật trọng số bằng bộ tối ưu Adam với tốc độ học khởi tạo 0.001, batch size 32 và tối đa 30 epoch.
+
+38
+00:10:19,000 --> 00:10:39,000
+NEO: Ba callback theo dõi val_loss: ModelCheckpoint lưu trọng số tốt nhất, ReduceLROnPlateau giảm một nửa learning rate sau 3 epoch, và EarlyStopping dừng sớm sau 6 epoch.
+
+39
+00:10:41,000 --> 00:10:59,000
+Thí nghiệm đối chứng chạy song song Hệ thống A không Augmentation và Hệ thống B có Augmentation trong điều kiện tương đương về SEED 42 và trọng số khởi tạo.
+
+40
+00:11:00,000 --> 00:11:20,000
+MINH: Vì notebook nguồn chưa được chạy huấn luyện thực tế, trạng thái hiện tại là CHƯA CÓ KẾT QUẢ THỰC NGHIỆM. Chúng ta không vẽ đường cong giả hay kết luận sớm mô hình nào tốt hơn.
+
+41
+00:11:21,000 --> 00:11:39,000
+NEO: Sau khi huấn luyện trên GPU Colab, biểu đồ Accuracy và Loss thực tế sẽ được cập nhật trực tiếp từ tệp history.csv.
+
+42
+00:11:41,000 --> 00:11:58,000
+Bước đánh giá cuối cùng thực hiện trên tập kiểm thử độc lập seg_test bằng Test Accuracy, Macro Precision, Recall, Macro F1-score và Ma trận nhầm lẫn.
+
+43
+00:11:59,000 --> 00:12:16,000
+GS. K: Làm sao em chắc chắn mô hình tổng quát hóa tốt chứ không chỉ phụ thuộc vào một seed cố định, và cặp lớp nào dễ gây nhầm lẫn nhất?
+
+44
+00:12:17,000 --> 00:12:39,000
+MINH: Thưa thầy, em sẽ phân tích ma trận nhầm lẫn cùng sáu mẫu ảnh lỗi thực tế, đặc biệt các cặp gần nhau về thị giác như glacier với mountain hay buildings với street, và mở rộng kiểm thử đa seed ở hướng phát triển.
+
+45
+00:12:41,000 --> 00:13:02,000
+Đồ án đã hoàn thiện trọn vẹn quy trình: khảo sát dữ liệu sạch, tự thiết kế Custom CNN 4 khối, huấn luyện có kiểm soát và khung đánh giá minh bạch.
+
+46
+00:13:03,000 --> 00:13:18,000
+MINH: Điều quan trọng không chỉ là máy tính nhận ra một bức ảnh, mà còn là hiểu cách chúng ta đã dạy nó học.
+
+47
+00:13:19,000 --> 00:13:30,000
+THANK YOU FOR WATCHING – ĐẠI HỌC THĂNG LONG – DEEP LEARNING PROJECT.
