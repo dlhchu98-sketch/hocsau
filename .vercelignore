@@ -1,0 +1,7 @@
+.git
+.github
+scripts
+prompts
+*.pyc
+__pycache__
+.env*

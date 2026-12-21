@@ -202,470 +202,476 @@ SLIDES = [
     },
 ]
 
+# ---------------------------------------------------------------------------
+# STORY MODULE — nhân vật & bảng màu theo từng chương.
+# Thêm chương mới: thêm 1 phần tử vào SLIDES và 1 key vào CHAPTER_CAST.
+# Thêm nhân vật mới: thêm 1 mục vào CHARACTERS (ảnh đặt trong assets/chapters/).
+# theme: accent (màu nhấn chính), accent2 (màu nhấn phụ), bg1/bg2 (nền gradient).
+# ---------------------------------------------------------------------------
+CHARACTERS = {
+    "cat":      {"name": "Mèo Tinh Vân",      "role": "Người dẫn chuyện mở màn",         "image": "assets/chapters/ch01_cat.jpg",
+                 "theme": {"accent": "#FBBF24", "accent2": "#A855F7", "bg1": "#2A1650", "bg2": "#0B0820"}},
+    "fox":      {"name": "Cáo Lửa Sao",       "role": "Người giao nhiệm vụ",             "image": "assets/chapters/ch02_fox.png",
+                 "theme": {"accent": "#FB923C", "accent2": "#EF4444", "bg1": "#4A1A12", "bg2": "#12070A"}},
+    "rabbit":   {"name": "Thỏ Ngọc Lục Bảo",  "role": "Người giữ kho dữ liệu",           "image": "assets/chapters/ch03_rabbit.png",
+                 "theme": {"accent": "#34D399", "accent2": "#A7F3D0", "bg1": "#0F3B33", "bg2": "#04120F"}},
+    "wolf":     {"name": "Sói Băng Hà",       "role": "Kỹ sư nhà máy dữ liệu",           "image": "assets/chapters/ch04_wolf.png",
+                 "theme": {"accent": "#22D3EE", "accent2": "#3B82F6", "bg1": "#0C2F4F", "bg2": "#030B18"}},
+    "owl":      {"name": "Cú Mèo Hoàng Kim",  "role": "Nhà giả kim biến đổi",            "image": "assets/chapters/ch05_owl.png",
+                 "theme": {"accent": "#FACC15", "accent2": "#F59E0B", "bg1": "#3D300A", "bg2": "#100C03"}},
+    "deer":     {"name": "Hươu Ánh Sao",      "role": "Người dẫn đường vào CNN",         "image": "assets/chapters/ch06_deer.png",
+                 "theme": {"accent": "#2DD4BF", "accent2": "#67E8F9", "bg1": "#0B3A3D", "bg2": "#031214"}},
+    "dragon":   {"name": "Rồng Tím Tinh Hà",  "role": "Kiến trúc sư bộ não",             "image": "assets/chapters/ch07_dragon.png",
+                 "theme": {"accent": "#E879F9", "accent2": "#8B5CF6", "bg1": "#3B1050", "bg2": "#0E0418"}},
+    "panda":    {"name": "Gấu Trúc Đỏ Lục",   "role": "Nhà giải phẫu kiến trúc",         "image": "assets/chapters/ch08_panda.png",
+                 "theme": {"accent": "#A3E635", "accent2": "#22C55E", "bg1": "#25380C", "bg2": "#080F03"}},
+    "squirrel": {"name": "Sóc Thiên Thanh",   "role": "Lập trình viên nhanh nhẹn",       "image": "assets/chapters/ch09_squirrel.png",
+                 "theme": {"accent": "#38BDF8", "accent2": "#818CF8", "bg1": "#0C2D4D", "bg2": "#030A16"}},
+    "snowleopard": {"name": "Báo Tuyết Chàm", "role": "Huấn luyện viên kiên nhẫn",       "image": "assets/chapters/ch10_snowleopard.png",
+                 "theme": {"accent": "#818CF8", "accent2": "#C4B5FD", "bg1": "#1E1B4B", "bg2": "#07061A"}},
+    "lion":     {"name": "Sư Tử Hổ Phách",    "role": "Trọng tài đối chứng",             "image": "assets/chapters/ch11_lion.png",
+                 "theme": {"accent": "#F59E0B", "accent2": "#FDE68A", "bg1": "#3F2506", "bg2": "#120A02"}},
+    "eagle":    {"name": "Đại Bàng Hồng Ngọc", "role": "Giám khảo thử thách",            "image": "assets/chapters/ch12_eagle.png",
+                 "theme": {"accent": "#F87171", "accent2": "#FB7185", "bg1": "#45121A", "bg2": "#140407"}},
+    "phoenix":  {"name": "Phượng Hoàng Bình Minh", "role": "Biểu tượng hành trình mới",  "image": "assets/chapters/ch13_phoenix.png",
+                 "theme": {"accent": "#F472B6", "accent2": "#FBBF24", "bg1": "#4A1238", "bg2": "#140410"}},
+}
+CHAPTER_CAST = ["cat", "fox", "rabbit", "wolf", "owl", "deer", "dragon",
+                "panda", "squirrel", "snowleopard", "lion", "eagle", "phoenix"]
+assert len(CHAPTER_CAST) == len(SLIDES) and len(set(CHAPTER_CAST)) == len(CHAPTER_CAST), "Mỗi chương cần 1 nhân vật riêng"
+
+CHAPTERS = [
+    {
+        "chapter": s["num"],
+        "title": s["title"],
+        "character": {"id": key, "name": CHARACTERS[key]["name"], "role": CHARACTERS[key]["role"]},
+        "image": CHARACTERS[key]["image"],
+        "theme": CHARACTERS[key]["theme"],
+        "content": s,
+    }
+    for s, key in zip(SLIDES, CHAPTER_CAST)
+]
+
 HTML = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2A1650" />
 <title>CNN – Hành trình Dạy Máy Tính Biết Nhìn | Đại học Thăng Long</title>
+<meta name="description" content="Phim hoạt hình thuyết trình 13 cảnh: Custom CNN 4 khối (1,242,470 tham số) phân loại Intel Image Classification." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {{
-    --deep: #081426;
-    --mid: #14233B;
-    --card: #0E1B30;
     --royal: #2563EB;
+    --blue5: #3B82F6;
     --cyan: #22D3EE;
+    --cyan3: #67E8F9;
+    --blue2: #BFDBFE;
+    --blue3: #93C5FD;
     --emerald: #34D399;
     --amber: #FBBF24;
-    --white: #F8FAFC;
-    --slate: #94A3B8;
-    --border: #1E3A5F;
+    --white: #F1F5F9;
+    --slate3: #CBD5E1;
+    --slate4: #94A3B8;
+    /* Theme động theo nhân vật chương (JS cập nhật) */
+    --accent: #FBBF24;
+    --accent2: #A855F7;
+    --bg1: #2A1650;
+    --bg2: #0B0820;
+    transition: --accent .7s ease, --accent2 .7s ease, --bg1 .9s ease, --bg2 .9s ease;
   }}
+  @property --accent {{ syntax: '<color>'; inherits: true; initial-value: #FBBF24; }}
+  @property --accent2 {{ syntax: '<color>'; inherits: true; initial-value: #A855F7; }}
+  @property --bg1 {{ syntax: '<color>'; inherits: true; initial-value: #2A1650; }}
+  @property --bg2 {{ syntax: '<color>'; inherits: true; initial-value: #0B0820; }}
+  body::before {{
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 18% 12%, color-mix(in srgb, var(--bg1) 90%, var(--accent2)) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 85%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, var(--bg1) 0%, var(--bg2) 75%);
+  }}
+  body::after {{
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 72% 14%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 38% 68%, #fff, transparent), radial-gradient(1px 1px at 88% 52%, #fff, transparent),
+      radial-gradient(1px 1px at 22% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 36%, #fff, transparent),
+      radial-gradient(1px 1px at 94% 92%, #fff, transparent), radial-gradient(1px 1px at 5% 55%, #fff, transparent);
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }}
+  @keyframes twinkle {{ from {{ opacity: .3; }} to {{ opacity: .7; }} }}
+
+  /* Character hero */
+  .hero-card {{ padding: 14px; display: flex; flex-direction: column; gap: 12px; }}
+  .hero-frame {{
+    position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; background: #030712;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 20px 60px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+    perspective: 900px; cursor: zoom-in;
+  }}
+  .hero-frame img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+    transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); animation: floaty 7s ease-in-out infinite; }}
+  .hero-frame img.leaving {{ opacity: 0; transform: scale(1.08) rotateY(-8deg); }}
+  .hero-frame::after {{ content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 55%, rgba(2,6,23,.9) 100%), radial-gradient(circle at 50% 30%, transparent 40%, color-mix(in srgb, var(--accent2) 25%, transparent) 100%); }}
+  @keyframes floaty {{ 0%,100% {{ translate: 0 0; }} 50% {{ translate: 0 -6px; }} }}
+  .hero-info {{ position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; }}
+  .hero-name {{ font-size: 18px; font-weight: 700; color: #fff; text-shadow: 0 0 18px var(--accent); }}
+  .hero-role {{ font-size: 12px; color: var(--accent); font-weight: 600; }}
+  .hero-chip {{ position: absolute; top: 12px; left: 12px; z-index: 2; }}
+  .fade-swap {{ animation: swapIn .55s ease; }}
+  @keyframes swapIn {{ from {{ opacity: 0; transform: translateY(6px); filter: blur(3px); }} to {{ opacity: 1; transform: none; filter: none; }} }}
+  .chapter-ava {{ width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,.15); background: #030712; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html {{ -webkit-text-size-adjust: 100%; }}
   body {{
-    font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-    background: radial-gradient(circle at top right, #102544, var(--deep) 60%);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg2);
     color: var(--white);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
   }}
-  header {{
-    background: rgba(8, 20, 38, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    flex-wrap: wrap;
-  }}
-  .brand {{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }}
-  .brand-badge {{
-    background: linear-gradient(135deg, var(--royal), var(--cyan));
-    color: var(--deep);
-    font-weight: 800;
-    font-size: 12px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    letter-spacing: 0.5px;
-  }}
-  .brand h1 {{ font-size: 16px; font-weight: 800; line-height: 1.2; }}
-  .brand p {{ font-size: 12px; color: var(--slate); }}
-  nav.tabs {{
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }}
-  nav.tabs button {{
-    background: var(--mid);
-    color: var(--slate);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }}
-  nav.tabs button.active, nav.tabs button:hover {{
-    color: var(--white);
-    border-color: var(--cyan);
-    background: #143254;
-  }}
-  main {{
-    flex: 1;
-    max-width: 1380px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 20px 20px 36px;
-  }}
-  .view {{ display: none; }}
-  .view.active {{ display: block; }}
-
-  /* Presentation Stage */
-  .stage-card {{
-    background: var(--card);
-    border: 1px solid var(--border);
+  a {{ color: inherit; text-decoration: none; }}
+  button {{ font-family: inherit; }}
+  .ico {{ width: 14px; height: 14px; flex-shrink: 0; }}
+  .glass-card {{
+    background: color-mix(in srgb, var(--bg1) 55%, rgba(8, 12, 30, 0.7));
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
   }}
-  .stage-top {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 22px;
-    background: var(--mid);
-    border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
-    gap: 10px;
-  }}
-  .scene-tag {{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(34,211,238,0.12);
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-  }}
-  .stage-title-wrap h2 {{ font-size: 22px; font-weight: 800; margin-top: 4px; }}
-  .stage-title-wrap p {{ font-size: 13px; color: var(--slate); }}
-  .controls {{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }}
-  .btn {{
-    background: var(--deep);
-    color: var(--white);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }}
-  .btn:hover {{ border-color: var(--cyan); background: #12294A; }}
-  .btn-primary {{
-    background: linear-gradient(135deg, var(--royal), #0EA5E9);
-    border-color: transparent;
-  }}
-  .btn-primary:hover {{ filter: brightness(1.1); }}
 
-  .stage-body {{
-    display: grid;
-    grid-template-columns: 1.55fr 1fr;
-    gap: 20px;
-    padding: 20px;
-    align-items: start;
+  /* Header */
+  header {{
+    border-bottom: 1px solid rgba(96, 165, 250, 0.15);
+    background: rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 30;
   }}
-  @media (max-width: 980px) {{
-    .stage-body {{ grid-template-columns: 1fr; }}
+  .header-inner {{
+    max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 64px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }}
-  .visual-col {{
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .brand {{ display: flex; align-items: center; gap: 12px; min-width: 0; }}
+  .logo {{
+    width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #020617; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 20px -3px color-mix(in srgb, var(--accent) 40%, transparent);
   }}
+  .logo svg {{ width: 20px; height: 20px; }}
+  .brand-text {{ min-width: 0; }}
+  .brand-title {{ font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .brand-sub {{ font-size: 11px; color: color-mix(in srgb, var(--accent) 80%, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  nav.tabs {{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }}
+  .tab-btn {{
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    background: rgba(30, 41, 59, 0.9); color: var(--blue2);
+    border: 1px solid rgba(96, 165, 250, 0.25); transition: all 0.18s ease;
+  }}
+  .tab-btn:hover {{ background: #334155; }}
+  .tab-btn.active {{
+    background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #0B0820; border-color: transparent;
+    box-shadow: 0 10px 20px -3px color-mix(in srgb, var(--accent) 35%, transparent);
+  }}
+  .tab-btn.active:hover {{ filter: brightness(1.08); }}
+
+  /* Layout */
+  main {{ flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 32px 24px; }}
+  .view {{ display: none; }}
+  .view.active {{ display: block; animation: fade .25s ease; }}
+  @keyframes fade {{ from {{ opacity: 0; transform: translateY(4px); }} to {{ opacity: 1; transform: none; }} }}
+  .deck-grid {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }}
+  .deck-left {{ grid-column: span 8 / span 8; display: flex; flex-direction: column; gap: 20px; min-width: 0; }}
+  .deck-aside {{ grid-column: span 4 / span 4; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
+    position: sticky; top: 88px; max-height: calc(100vh - 112px); }}
+
+  /* Player card */
+  .player-card {{ padding: 12px; overflow: hidden; }}
   .media-box {{
-    position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--deep);
-    cursor: zoom-in;
+    position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9;
+    background: #030712; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); cursor: zoom-in;
   }}
-  .media-box img {{
-    width: 100%;
-    display: block;
-    transition: transform 0.25s;
-  }}
+  .media-box img {{ width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .25s ease, opacity .2s ease; }}
   .media-box:hover img {{ transform: scale(1.015); }}
   .media-caption {{
-    position: absolute;
-    bottom: 8px;
-    right: 10px;
-    background: rgba(8,20,38,0.82);
-    color: var(--cyan);
-    font-size: 11px;
-    padding: 4px 9px;
-    border-radius: 6px;
-    border: 1px solid rgba(34,211,238,0.3);
+    position: absolute; bottom: 10px; right: 10px; display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(2, 6, 23, 0.78); color: var(--accent); font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 9999px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   }}
-  .info-col {{
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .player-bar {{ padding: 12px 8px 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }}
+  .bar-left {{ display: flex; align-items: center; gap: 8px; font-size: 12px; min-width: 0; flex: 1 1 260px; }}
+  .pill {{
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px; flex-shrink: 0;
+    background: color-mix(in srgb, var(--accent) 18%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); font-weight: 600;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
   }}
-  .panel {{
-    background: var(--mid);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
+  #current-scene {{ color: var(--slate3); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .bar-right {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
+  .btn {{
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: 500; cursor: pointer; transition: all .18s ease;
+    background: rgba(30, 41, 59, 0.8); color: #E2E8F0; border: 1px solid rgba(71, 85, 105, 0.5);
   }}
-  .panel h3 {{
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--cyan);
-    margin-bottom: 10px;
-  }}
-  .panel ul {{
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }}
-  .panel li {{
-    font-size: 14px;
-    line-height: 1.55;
-    padding-left: 16px;
-    position: relative;
-    color: #E2E8F0;
-  }}
-  .panel li::before {{
-    content: "▸";
-    position: absolute;
-    left: 0;
-    color: var(--cyan);
-    font-weight: 700;
-  }}
-  .dialogue-box {{
-    background: linear-gradient(135deg, rgba(251,191,36,0.10), rgba(34,211,238,0.06));
-    border: 1px solid rgba(251,191,36,0.45);
-    border-radius: 14px;
-    padding: 15px 18px;
-  }}
-  .dialogue-box h3 {{
-    font-size: 12px;
-    letter-spacing: 0.8px;
-    color: var(--amber);
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }}
-  .dialogue-box pre {{
-    font-family: inherit;
-    white-space: pre-wrap;
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #FEF3C7;
-  }}
-  .stage-footer {{
-    padding: 12px 20px;
-    background: rgba(8,20,38,0.75);
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--slate);
-    flex-wrap: wrap;
-    gap: 8px;
-  }}
+  .btn:hover {{ background: #334155; }}
+  .btn-primary {{ background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #0B0820; border-color: transparent; font-weight: 700; box-shadow: 0 10px 20px -3px color-mix(in srgb, var(--accent) 35%, transparent); }}
+  .btn-primary:hover {{ background: linear-gradient(135deg, var(--accent2), var(--accent)); filter: brightness(1.1); }}
 
-  /* Scene selector strip */
-  .scene-strip {{
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 16px 2px 4px;
-  }}
-  .scene-pill {{
-    flex: 0 0 auto;
-    background: var(--mid);
-    border: 1px solid var(--border);
-    color: var(--slate);
-    padding: 8px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }}
-  .scene-pill.active {{
-    background: linear-gradient(135deg, var(--royal), #0284C7);
-    color: var(--white);
-    border-color: var(--cyan);
-  }}
+  /* Extra diagram */
+  .extra-card {{ padding: 12px; }}
+  .extra-card .media-box {{ aspect-ratio: auto; }}
+  .extra-card .media-box img {{ height: auto; }}
+  .card-label {{ font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }}
+  .extra-card .card-label {{ padding: 4px 6px 10px; display: flex; align-items: center; gap: 6px; }}
 
-  /* Characters & Downloads Grid */
-  .grid-3 {{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 18px;
+  /* Summary card */
+  .summary-card {{ padding: 24px; display: flex; flex-direction: column; gap: 16px; }}
+  .summary-card h1 {{ font-size: 24px; font-weight: 700; color: #fff; line-height: 1.35; margin-top: 6px; }}
+  .summary-card .en {{ font-size: 14px; color: color-mix(in srgb, var(--accent2) 55%, #fff); margin-top: 2px; }}
+  .bullets {{ list-style: none; display: flex; flex-direction: column; gap: 10px; }}
+  .bullets li {{ font-size: 14px; color: var(--slate3); line-height: 1.65; padding-left: 18px; position: relative; }}
+  .bullets li::before {{ content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 2px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent)); box-shadow: 0 0 8px var(--accent); }}
+  .dialogue {{ border-radius: 12px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(251, 191, 36, 0.25); padding: 14px 16px; }}
+  .dialogue .lbl {{ font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--amber); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }}
+  .dialogue pre {{ font-family: inherit; white-space: pre-wrap; font-size: 13.5px; line-height: 1.6; color: #FEF3C7; }}
+  .stat-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+  .stat {{ border-radius: 12px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(96, 165, 250, 0.15); padding: 12px; }}
+  .stat .k {{ font-size: 11px; color: var(--slate4); }}
+  .stat .v {{ font-size: 12px; font-weight: 600; color: color-mix(in srgb, var(--accent) 70%, #fff); margin-top: 2px; }}
+  .card-foot {{ padding-top: 10px; border-top: 1px solid rgba(51, 65, 85, 0.6); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--slate4); }}
+  .card-foot .links {{ display: flex; gap: 12px; flex-wrap: wrap; }}
+  .link {{ display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--accent); cursor: pointer; background: none; border: 0; font-size: 12px; }}
+  .link:hover {{ color: #A5F3FC; }}
+  .link.blue {{ color: color-mix(in srgb, var(--accent2) 60%, #fff); }}
+
+  /* Chapter list */
+  .aside-head h2 {{ font-size: 14px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }}
+  .aside-head h2 svg {{ color: var(--accent); width: 16px; height: 16px; }}
+  .aside-head p {{ font-size: 11px; color: var(--slate4); margin-top: 2px; }}
+  #scene-strip {{ display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 4px; min-height: 0; }}
+  .chapter-btn {{
+    width: 100%; text-align: left; border-radius: 12px; padding: 12px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+    background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.16); color: inherit; transition: all 0.18s ease;
   }}
-  .card {{
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .chapter-btn:hover {{ background: color-mix(in srgb, var(--accent2) 22%, rgba(15,23,42,.6)); border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-1px); }}
+  .chapter-btn.active {{
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent2) 38%, transparent), color-mix(in srgb, var(--accent) 22%, transparent));
+    border-color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 8px 24px -8px var(--accent);
   }}
-  .card img {{
-    width: 100%;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    cursor: zoom-in;
-  }}
-  .dl-item {{
-    background: var(--mid);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }}
-  .dl-badge {{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: rgba(34,211,238,0.14);
-    color: var(--cyan);
-    border: 1px solid rgba(34,211,238,0.35);
-  }}
+  .chapter-num {{ padding: 4px 8px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }}
+  .chapter-t {{ font-size: 12px; font-weight: 600; color: #fff; line-height: 1.35; }}
+  .chapter-d {{ font-size: 11px; color: var(--slate4); margin-top: 2px; line-height: 1.35; }}
+
+  /* Characters & downloads */
+  .section-head {{ margin-bottom: 20px; }}
+  .section-head h1 {{ font-size: 24px; font-weight: 700; color: #fff; margin-top: 6px; }}
+  .section-head p {{ font-size: 14px; color: var(--slate3); margin-top: 6px; line-height: 1.6; }}
+  .grid-3 {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }}
+  .card {{ padding: 16px; display: flex; flex-direction: column; gap: 12px; transition: transform .18s ease, border-color .18s ease; }}
+  .card:hover {{ transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }}
+  .card img {{ width: 100%; border-radius: 12px; background: #030712; cursor: zoom-in; display: block; }}
+  .card h3 {{ font-size: 15px; font-weight: 700; }}
+  .card p {{ font-size: 13.5px; color: var(--slate4); line-height: 1.6; }}
+  .dl-item {{ padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-direction: row; }}
+  .dl-item .meta {{ min-width: 0; }}
+  .dl-name {{ font-weight: 600; font-size: 14px; margin-top: 8px; color: #fff; }}
+  .dl-file {{ font-size: 11.5px; color: var(--slate4); font-family: 'JetBrains Mono', monospace; margin-top: 2px; word-break: break-all; }}
   .honesty-banner {{
-    background: rgba(251,191,36,0.12);
-    border: 1px solid var(--amber);
-    color: #FEF3C7;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    margin-bottom: 18px;
-    line-height: 1.5;
+    background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.4); color: #FEF3C7;
+    padding: 14px 16px; border-radius: 14px; font-size: 13px; margin-bottom: 20px; line-height: 1.6;
   }}
+  code {{ font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(15,23,42,.7); padding: 1px 5px; border-radius: 5px; }}
 
   /* Lightbox */
-  #lightbox {{
-    position: fixed;
-    inset: 0;
-    background: rgba(4, 10, 20, 0.94);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 200;
-    padding: 24px;
-    cursor: zoom-out;
-  }}
+  #lightbox {{ position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); display: none; align-items: center; justify-content: center; z-index: 200; padding: 24px; cursor: zoom-out; }}
   #lightbox.open {{ display: flex; }}
-  #lightbox img {{
-    max-width: 96vw;
-    max-height: 92vh;
-    border-radius: 12px;
-    border: 1px solid var(--cyan);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  #lightbox img {{ max-width: 96vw; max-height: 92vh; border-radius: 12px; border: 1px solid rgba(96,165,250,.4); box-shadow: 0 20px 60px rgba(0,0,0,0.7); }}
+
+  ::-webkit-scrollbar {{ width: 6px; height: 6px; }}
+  ::-webkit-scrollbar-thumb {{ background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }}
+
+  /* Responsive */
+  @media (max-width: 1023px) {{
+    main {{ padding: 24px 16px; }}
+    .deck-left, .deck-aside {{ grid-column: span 12 / span 12; }}
+    .deck-aside {{ position: static; max-height: none; }}
+    #scene-strip {{ max-height: 420px; }}
+    .hero-frame {{ aspect-ratio: 16 / 10; }}
+  }}
+  @media (max-width: 760px) {{
+    .header-inner {{ padding: 10px 16px; flex-wrap: wrap; }}
+    nav.tabs {{ width: 100%; overflow-x: auto; }}
+    .tab-btn {{ flex: 1 0 auto; justify-content: center; }}
+    .tab-btn .long {{ display: none; }}
+    .summary-card {{ padding: 18px; }}
+    .summary-card h1, .section-head h1 {{ font-size: 18px; }}
+    .stat-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    .player-card, .extra-card {{ padding: 8px; }}
+    .btn .lbl-txt {{ display: none; }}
+    .grid-3 {{ grid-template-columns: 1fr; }}
+    .deck-aside {{ padding: 16px; }}
   }}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12H3M16 6H3M12 18H3M16 12l5 3-5 3v-6z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+</svg>
+
 <header>
-  <div class="brand">
-    <span class="brand-badge">CNN 3D FILM</span>
-    <div>
-      <h1>CNN – HÀNH TRÌNH DẠY MÁY TÍNH BIẾT NHÌN</h1>
-      <p>Đại học Thăng Long • Học phần Học sâu • Custom CNN (1,242,470 tham số — Trained From Scratch)</p>
-    </div>
+  <div class="header-inner">
+    <a href="./" class="brand">
+      <div class="logo"><svg><use href="#i-scale"/></svg></div>
+      <div class="brand-text">
+        <div class="brand-title">CNN – HÀNH TRÌNH DẠY MÁY TÍNH BIẾT NHÌN</div>
+        <div class="brand-sub">Đại học Thăng Long · Học sâu · Custom CNN 1,242,470 tham số</div>
+      </div>
+    </a>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('deck', this)"><svg class="ico"><use href="#i-film"/></svg><span>13 Cảnh</span><span class="long">&nbsp;trình chiếu</span></button>
+      <button class="tab-btn" onclick="switchTab('chars', this)"><svg class="ico"><use href="#i-users"/></svg><span>Nhân vật</span></button>
+      <button class="tab-btn" onclick="switchTab('downloads', this)"><svg class="ico"><use href="#i-download"/></svg><span>Tải về</span><span class="long">&nbsp;PPTX / Word / PDF</span></button>
+    </nav>
   </div>
-  <nav class="tabs">
-    <button class="active" onclick="switchTab('deck', this)">🎬 Trình chiếu 13 Cảnh</button>
-    <button onclick="switchTab('chars', this)">🤖 Hồ sơ Nhân vật</button>
-    <button onclick="switchTab('downloads', this)">📥 Tải PPTX / Word / PDF</button>
-  </nav>
 </header>
 
 <main>
   <!-- VIEW 1: 13-SCENE INTERACTIVE DECK -->
   <section id="view-deck" class="view active">
-    <div class="stage-card">
-      <div class="stage-top">
-        <div class="stage-title-wrap">
-          <span class="scene-tag" id="scene-badge">CẢNH 01 / 13</span>
-          <h2 id="scene-title">KHỞI ĐẦU HÀNH TRÌNH</h2>
-          <p id="scene-en">CNN – Teaching Machines to See</p>
-        </div>
-        <div class="controls">
-          <button class="btn" onclick="prevSlide()">← Trước</button>
-          <button class="btn btn-primary" onclick="nextSlide()">Tiếp theo →</button>
-          <button class="btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
-        </div>
-      </div>
-
-      <div class="stage-body">
-        <div class="visual-col">
+    <div class="deck-grid">
+      <div class="deck-left">
+        <div class="glass-card player-card">
           <div class="media-box" onclick="openZoom(document.getElementById('scene-img').src)">
             <img id="scene-img" src="assets/scenes/scene_01.png" alt="Scene preview" />
-            <span class="media-caption">🔍 Nhấn để phóng to 1080p</span>
+            <span class="media-caption"><svg class="ico" style="width:12px;height:12px"><use href="#i-zoom"/></svg>Nhấn để phóng to 1080p</span>
           </div>
-          <div class="media-box" id="extra-box" style="display:none;" onclick="openZoom(document.getElementById('extra-img').src)">
-            <img id="extra-img" src="" alt="Technical diagram" />
-            <span class="media-caption">📊 Sơ đồ / Biểu đồ kỹ thuật — Nhấn phóng to</span>
+          <div class="player-bar">
+            <div class="bar-left">
+              <span class="pill" id="slide-counter"><svg class="ico" style="width:12px;height:12px"><use href="#i-film"/></svg>01 / 13</span>
+              <span id="current-scene">Cảnh 01 · KHỞI ĐẦU HÀNH TRÌNH</span>
+            </div>
+            <div class="bar-right">
+              <button class="btn" onclick="prevSlide()" aria-label="Trước"><svg class="ico"><use href="#i-left"/></svg><span class="lbl-txt">Trước</span></button>
+              <button class="btn btn-primary" onclick="nextSlide()" aria-label="Tiếp theo"><span>Tiếp theo</span><svg class="ico"><use href="#i-right"/></svg></button>
+              <button class="btn" onclick="toggleFullscreen()" aria-label="Toàn màn hình"><svg class="ico"><use href="#i-max"/></svg><span class="lbl-txt">Toàn màn hình</span></button>
+            </div>
           </div>
         </div>
-        <div class="info-col">
-          <div class="panel">
-            <h3>Nội dung học thuật trọng tâm</h3>
-            <ul id="scene-bullets"></ul>
+
+        <div class="glass-card summary-card">
+          <div>
+            <div class="card-label" id="scene-badge">CẢNH 01 / 13</div>
+            <h1 id="scene-title">KHỞI ĐẦU HÀNH TRÌNH</h1>
+            <div class="en" id="scene-en">CNN – Teaching Machines to See</div>
           </div>
-          <div class="dialogue-box">
-            <h3>🎙️ Lời thoại nhân vật (Speaker Notes)</h3>
+          <ul class="bullets" id="scene-bullets"></ul>
+          <div class="dialogue">
+            <div class="lbl"><svg class="ico" style="width:12px;height:12px"><use href="#i-mic"/></svg>Lời thoại nhân vật (Speaker Notes)</div>
             <pre id="scene-dialogue"></pre>
           </div>
-          <div class="panel" style="padding:12px 16px;">
-            <div style="font-size:12px;color:var(--slate);" id="scene-note"></div>
-            <div style="margin-top:8px;font-size:12px;color:var(--emerald);">💡 Mẹo: Dùng phím mũi tên <b>← / →</b> trên bàn phím để chuyển slide mượt mà như PowerPoint.</div>
+          <div class="stat-grid">
+            <div class="stat"><div class="k">Kiến trúc</div><div class="v">Custom CNN 4 khối</div></div>
+            <div class="stat"><div class="k">Tham số</div><div class="v">1,242,470</div></div>
+            <div class="stat"><div class="k">Dữ liệu</div><div class="v">Intel Image · 6 lớp</div></div>
+            <div class="stat"><div class="k">Huấn luyện</div><div class="v">From Scratch · SEED 42</div></div>
+          </div>
+          <div class="card-foot">
+            <span id="scene-note"></span>
+            <div class="links">
+              <button class="link" onclick="switchTab('chars')">Hồ sơ nhân vật<svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></button>
+              <button class="link blue" onclick="switchTab('downloads')">Tải tài liệu<svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card extra-card" id="extra-box" style="display:none;">
+          <div class="card-label"><svg class="ico"><use href="#i-chart"/></svg>Sơ đồ / Biểu đồ kỹ thuật</div>
+          <div class="media-box" onclick="openZoom(document.getElementById('extra-img').src)">
+            <img id="extra-img" src="" alt="Technical diagram" />
+            <span class="media-caption"><svg class="ico" style="width:12px;height:12px"><use href="#i-zoom"/></svg>Nhấn phóng to</span>
           </div>
         </div>
       </div>
 
-      <div class="stage-footer">
-        <span>Kiến trúc xác minh từ <b>01_Custom_CNN.ipynb</b> • Không dùng Pretrained Model • Không bịa số liệu thực nghiệm</span>
-        <span id="slide-counter" style="color:var(--cyan);font-weight:700;">Slide 01 / 13</span>
-      </div>
+      <aside class="glass-card deck-aside">
+        <div class="hero-frame" onclick="openZoom(document.getElementById('hero-img').src)">
+          <img id="hero-img" src="" alt="Nhân vật chương" />
+          <span class="pill hero-chip" id="hero-chip">CHƯƠNG 01</span>
+          <div class="hero-info"><div class="hero-name" id="hero-name"></div><div class="hero-role" id="hero-role"></div></div>
+        </div>
+        <div class="aside-head">
+          <h2><svg><use href="#i-list"/></svg><span>Mục lục 13 phân cảnh</span></h2>
+          <p>Nhân vật & màu sắc đổi theo từng chương · Nhấn để chuyển · Phím ← / → để điều hướng</p>
+        </div>
+        <div id="scene-strip"></div>
+      </aside>
     </div>
-
-    <div class="scene-strip" id="scene-strip"></div>
   </section>
 
   <!-- VIEW 2: CHARACTER REFERENCE SHEETS -->
   <section id="view-chars" class="view">
+    <div class="section-head">
+      <div class="card-label">Character reference sheets</div>
+      <h1>Hồ sơ nhân vật phim hoạt hình</h1>
+    </div>
     <div class="grid-3">
-      <div class="card">
+      <div class="glass-card card">
         <img src="assets/characters/char_01_minh_sheet.png" onclick="openZoom(this.src)" alt="MINH Sheet" />
-        <h3 style="color:var(--cyan);">01. MINH — Sinh viên AI (21 tuổi)</h3>
-        <p style="font-size:13.5px;color:var(--slate);line-height:1.55;">Nam sinh viên Việt Nam, tóc đen gọn, kính gọng đen, áo hoodie xanh navy bên ngoài áo thun trắng, quần xám đậm, sneaker trắng. Nhiệm vụ: tự xây dựng mạng Custom CNN từ đầu.</p>
+        <h3 style="color:var(--cyan3);">01. MINH — Sinh viên AI (21 tuổi)</h3>
+        <p>Nam sinh viên Việt Nam, tóc đen gọn, kính gọng đen, áo hoodie xanh navy bên ngoài áo thun trắng, quần xám đậm, sneaker trắng. Nhiệm vụ: tự xây dựng mạng Custom CNN từ đầu.</p>
       </div>
-      <div class="card">
+      <div class="glass-card card">
         <img src="assets/characters/char_02_neo_sheet.jpg" onclick="openZoom(this.src)" alt="NEO Sheet" />
-        <h3 style="color:var(--cyan);">02. NEO — Trợ lý AI đồng hành</h3>
-        <p style="font-size:13.5px;color:var(--slate);line-height:1.55;">Robot nhỏ bay lơ lửng, thân trắng kết hợp xanh navy, đôi mắt phát sáng cyan #22D3EE, thiết kế bo tròn, trình chiếu hologram giải thích dữ liệu, convolution, pooling và training.</p>
+        <h3 style="color:var(--cyan3);">02. NEO — Trợ lý AI đồng hành</h3>
+        <p>Robot nhỏ bay lơ lửng, thân trắng kết hợp xanh navy, đôi mắt phát sáng cyan #22D3EE, thiết kế bo tròn, trình chiếu hologram giải thích dữ liệu, convolution, pooling và training.</p>
       </div>
-      <div class="card">
+      <div class="glass-card card">
         <img src="assets/characters/char_03_gsk_sheet.jpg" onclick="openZoom(this.src)" alt="GS. K Sheet" />
         <h3 style="color:var(--amber);">03. GS. K — Giảng viên hướng dẫn</h3>
-        <p style="font-size:13.5px;color:var(--slate);line-height:1.55;">Nam trung niên (~50 tuổi), tóc đen pha bạc, đeo kính, áo blazer xanh đậm, phong thái điềm tĩnh. Nhiệm vụ: đặt câu hỏi phản biện khoa học và kiểm chứng thực nghiệm.</p>
+        <p>Nam trung niên (~50 tuổi), tóc đen pha bạc, đeo kính, áo blazer xanh đậm, phong thái điềm tĩnh. Nhiệm vụ: đặt câu hỏi phản biện khoa học và kiểm chứng thực nghiệm.</p>
       </div>
     </div>
   </section>
 
   <!-- VIEW 3: DOWNLOAD ALL DELIVERABLES -->
   <section id="view-downloads" class="view">
+    <div class="section-head">
+      <div class="card-label">Deliverables</div>
+      <h1>Tải PPTX / Word / PDF và tài liệu dự án</h1>
+    </div>
     <div class="honesty-banner">
       ⚠️ <b>Lưu ý trung thực khoa học:</b> Tệp <code>01_Custom_CNN.ipynb</code> nguồn chưa được chạy huấn luyện trên GPU Colab (<code>execution_count = null</code>). Mọi bảng kết quả trên Slide 11–12 và Báo cáo Word đều ghi rõ trạng thái <b>CHƯA CÓ KẾT QUẢ THỰC NGHIỆM</b> và có thể chỉnh sửa trực tiếp ngay sau khi chạy thực tế.
     </div>
     <div class="grid-3">
       {"".join(
-          f'''<div class="dl-item">
-            <div>
-              <span class="dl-badge">{ext}</span>
-              <div style="font-weight:700;font-size:14.5px;margin-top:6px;">{label}</div>
-              <div style="font-size:12px;color:var(--slate);font-family:'JetBrains Mono',monospace;margin-top:2px;">{fname}</div>
+          f'''<div class="glass-card card dl-item">
+            <div class="meta">
+              <span class="pill">{ext}</span>
+              <div class="dl-name">{label}</div>
+              <div class="dl-file">{fname}</div>
             </div>
-            <a class="btn btn-primary" href="downloads/{fname}" download>⬇ Tải về</a>
+            <a class="btn btn-primary" href="downloads/{fname}" download><svg class="ico"><use href="#i-download"/></svg>Tải về</a>
           </div>'''
           for fname, label, ext in download_files
       )}
@@ -678,18 +684,22 @@ HTML = f"""<!DOCTYPE html>
 </div>
 
 <script>
-const SLIDES = {json.dumps(SLIDES, ensure_ascii=False)};
+const CHAPTERS = {json.dumps(CHAPTERS, ensure_ascii=False)};
+const SLIDES = CHAPTERS.map(c => c.content);
 let cur = 0;
+const pad = n => String(n).padStart(2, '0');
 
 function renderSlide(idx) {{
   cur = (idx + SLIDES.length) % SLIDES.length;
-  const s = SLIDES[cur];
-  document.getElementById('scene-badge').textContent = `CẢNH ${{String(s.num).padStart(2,'0')}} / 13  •  ${{s.badge}}`;
-  document.getElementById('scene-badge').style.borderColor = s.accent;
-  document.getElementById('scene-badge').style.color = s.accent;
+  const ch = CHAPTERS[cur];
+  const s = ch.content;
+  applyChapter(ch);
+  const badge = document.getElementById('scene-badge');
+  badge.textContent = s.badge;
   document.getElementById('scene-title').textContent = s.title;
   document.getElementById('scene-en').textContent = s.en;
   document.getElementById('scene-img').src = s.scene;
+  document.getElementById('current-scene').textContent = `Cảnh ${{pad(s.num)}} · ${{s.title}}`;
 
   const extraBox = document.getElementById('extra-box');
   if (s.extra) {{
@@ -699,15 +709,35 @@ function renderSlide(idx) {{
     extraBox.style.display = 'none';
   }}
 
-  const ul = document.getElementById('scene-bullets');
-  ul.innerHTML = s.bullets.map(b => `<li>${{b}}</li>`).join('');
+  ['scene-title','scene-en','scene-bullets','scene-dialogue','scene-img'].forEach(id => {{ const el = document.getElementById(id); el.classList.remove('fade-swap'); void el.offsetWidth; el.classList.add('fade-swap'); }});
+  document.getElementById('scene-bullets').innerHTML = s.bullets.map(b => `<li>${{b}}</li>`).join('');
   document.getElementById('scene-dialogue').textContent = s.dialogue;
   document.getElementById('scene-note').textContent = s.note;
-  document.getElementById('slide-counter').textContent = `Slide ${{String(s.num).padStart(2,'0')}} / 13`;
+  document.getElementById('slide-counter').lastChild.textContent = `${{pad(s.num)}} / ${{pad(SLIDES.length)}}`;
 
-  document.querySelectorAll('.scene-pill').forEach((el, i) => {{
-    el.classList.toggle('active', i === cur);
-  }});
+  document.querySelectorAll('.chapter-btn').forEach((el, i) => el.classList.toggle('active', i === cur));
+  const act = document.querySelectorAll('.chapter-btn')[cur];
+  const strip = document.getElementById('scene-strip');
+  if (act && strip.scrollHeight > strip.clientHeight) {{
+    strip.scrollTo({{ top: act.offsetTop - strip.offsetTop - 8, behavior: 'smooth' }});
+  }}
+}}
+
+function applyChapter(ch) {{
+  const root = document.documentElement.style;
+  Object.entries(ch.theme).forEach(([k, v]) => root.setProperty('--' + k, v));
+  document.querySelector('meta[name=theme-color]').content = ch.theme.bg1;
+  const img = document.getElementById('hero-img');
+  document.getElementById('hero-chip').textContent = `CHƯƠNG ${{pad(ch.chapter)}}`;
+  document.getElementById('hero-name').textContent = ch.character.name;
+  document.getElementById('hero-role').textContent = ch.character.role;
+  if (img.getAttribute('src') === ch.image) return;
+  img.classList.add('leaving');
+  const pre = new Image();
+  pre.onload = pre.onerror = () => setTimeout(() => {{
+    img.src = ch.image; img.alt = ch.character.name; img.classList.remove('leaving');
+  }}, img.getAttribute('src') ? 280 : 0);
+  pre.src = ch.image;
 }}
 
 function nextSlide() {{ renderSlide(cur + 1); }}
@@ -716,8 +746,10 @@ function prevSlide() {{ renderSlide(cur - 1); }}
 function switchTab(id, btn) {{
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + id).classList.add('active');
-  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  const tabs = [...document.querySelectorAll('nav.tabs .tab-btn')];
+  tabs.forEach(b => b.classList.remove('active'));
+  (btn || tabs[['deck','chars','downloads'].indexOf(id)]).classList.add('active');
+  window.scrollTo({{ top: 0, behavior: 'smooth' }});
 }}
 
 function openZoom(src) {{
@@ -730,28 +762,26 @@ function toggleFullscreen() {{
   else document.exitFullscreen();
 }}
 
-// Build strip
+// Build chapter list
 const strip = document.getElementById('scene-strip');
 SLIDES.forEach((s, i) => {{
   const b = document.createElement('button');
-  b.className = 'scene-pill';
-  b.textContent = `${{String(s.num).padStart(2,'0')}}. ${{s.title}}`;
+  b.type = 'button';
+  b.className = 'chapter-btn';
+  const c = CHAPTERS[i];
+  b.style.setProperty('--accent', c.theme.accent);
+  b.innerHTML = `<img class="chapter-ava" src="${{c.image}}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="chapter-num" style="display:none">${{pad(s.num)}}</span><div style="min-width:0"><div class="chapter-t"></div><div class="chapter-d"></div></div>`;
+  b.querySelector('.chapter-t').textContent = `${{pad(s.num)}} · ${{s.title}}`;
+  b.querySelector('.chapter-d').textContent = `${{c.character.name}} — ${{s.en}}`;
   b.onclick = () => renderSlide(i);
   strip.appendChild(b);
 }});
 
 document.addEventListener('keydown', (e) => {{
-  if (e.key === 'ArrowRight' || e.key === ' ') {{
-    if (document.getElementById('view-deck').classList.contains('active')) {{
-      e.preventDefault(); nextSlide();
-    }}
-  }} else if (e.key === 'ArrowLeft') {{
-    if (document.getElementById('view-deck').classList.contains('active')) {{
-      e.preventDefault(); prevSlide();
-    }}
-  }} else if (e.key === 'Escape') {{
-    document.getElementById('lightbox').classList.remove('open');
-  }}
+  const onDeck = document.getElementById('view-deck').classList.contains('active');
+  if ((e.key === 'ArrowRight' || e.key === ' ') && onDeck) {{ e.preventDefault(); nextSlide(); }}
+  else if (e.key === 'ArrowLeft' && onDeck) {{ e.preventDefault(); prevSlide(); }}
+  else if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
 }});
 
 renderSlide(0);
